@@ -1,0 +1,3 @@
+(library
+ (public_name chess-rules)
+ (name chess_rules))
