@@ -1,10 +1,16 @@
+(* Color of the piece. *)
 type color = White | Black
+
+(* The kind of piece. Note: Somethimes a pawn is not considered a piece. We consider it a piece. *)
 type piece_kind = Pawn | Knight | Bishop | Rook | Queen | King
+
+(* A piece is a type of piece with a color. *)
 type piece = {
   color : color;
   kind : piece_kind;
 }
 
+(* A Set of pieces. Follows the Set.Make(...) signature closely. *)
 module PieceSet : sig
   type t
   val empty : t

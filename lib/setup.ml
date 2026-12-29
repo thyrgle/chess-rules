@@ -18,6 +18,10 @@ let show_setup (b: setup): string =
   done;
   res
 
+let default_board_list = [
+  (Rook, a1) (* TODO Rest of them *)
+]
+
 let in_board (pos: position) =
   let r = fst pos in
   let c = snd pos in

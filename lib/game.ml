@@ -10,6 +10,7 @@ type game = {
   turn: color;
 }
 
+(* Check if a position can be occupied. *)
 let safely (g: game) (pos: position): move_status =
   let open PosHashtbl in
   match in_board pos with
@@ -19,6 +20,7 @@ let safely (g: game) (pos: position): move_status =
   | false -> OutOfBounds
 let move_by (at: position) (by: position): position = (fst at + fst by, snd at + snd by)
 
+(* Various movement patterns. *)
 let diag_dirs = [(1, 1); (~-1, 1); (1, ~-1); (~-1, ~-1)]
 let card_dirs = [(1, 0); (0, 1); (~-1, 0); (0, ~-1)]
 let dirs = diag_dirs @ card_dirs
@@ -121,6 +123,8 @@ let flip turn = match turn with
   | White -> Black
   | Black -> White
 
+(* Internally used to move. Essentially allows something to be moved anywhere in the board regardless of
+   occupation status. *)
 let unsafe_move (g: game) (mv: move): game =
   let open PosHashtbl in
   let b = copy g.setup.board in
