@@ -1,23 +1,30 @@
 open Position
 open Piece
 
+type board = piece PosHashtbl.t
+
 type setup =
 {
-  board: piece PosHashtbl.t;
+  board: board;
   piece_positions: position PieceHashtbl.t;
   active_pieces: PieceSet.t;
   removed_pieces: PieceSet.t;
 }
 
-let show_setup (b: setup): string =
+let show_board (b: board): string =
   let res = ref "" in
   for i = 1 to 8 do
     (for j = 1 to 8 do 
-      match PosHashtbl.find_opt b.board (i, j) with
+      match PosHashtbl.find_opt b (i, j) with
         | None -> res := !res ^ " "
         | Some piece -> res := !res ^ show_piece piece
     done);
   done;
+  !res
+
+let show_setup (s: setup): string =
+  let res = ref @@ show_board s.board in
+  (* TODO Also have a line that shows removed pieces! *)
   !res
 
 let default_board_list = [
