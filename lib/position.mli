@@ -66,6 +66,16 @@ val g6 : position
 val g7 : position
 val g8 : position
 
+val h1 : position
+val h2 : position
+val h3 : position
+val h4 : position
+val h5 : position
+val h6 : position
+val h7 : position
+val h8 : position
+
+
 module PosHashtbl : sig
   type !'a t
   val create : int -> 'a t

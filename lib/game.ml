@@ -99,8 +99,7 @@ let piece_moves (g: game) (piece: piece) (at: position): move list =
     | Bishop ->  bishop_moves g piece at
     | Rook -> rook_moves g piece at
     | Queen -> queen_moves g piece at
-    | King -> king_moves g piece at
-    
+    | King -> king_moves g piece at 
 
 (* Gets a list of all available moves in the current state of a game. *)
 let moves (g: game): move list =
