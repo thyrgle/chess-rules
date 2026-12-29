@@ -9,13 +9,14 @@ type setup =
   removed_pieces: PieceSet.t;
 }
 
-let show_setup (b: setup) =
+let show_setup (b: setup): string =
+  let res = "" in
   for i = 1 to 8 do
     (for j = 1 to 8 do 
       ()
     done);
-    print_endline ""
-  done
+  done;
+  res
 
 let in_board (pos: position) =
   let r = fst pos in
