@@ -3,31 +3,77 @@
 type position = int * int
  
 (** Sorted by row *)
+
+(* Represents the a1 square. *)
 val a1 : position
+
+(* Represents the a2 square. *)
 val a2 : position
+
+(* Represents the a3 square. *)
 val a3 : position
+
+(* Represents the a4 square. *)
 val a4 : position
+
+(* Represents the a5 square. *)
 val a5 : position
+
+(* Represents the a6 square. *)
 val a6 : position
+
+(* Represents the a7 square. *)
 val a7 : position
+
+(* Represents the a8 square. *)
 val a8 : position
 
+(* Represents the b1 square. *)
 val b1 : position
+
+(* Represents the b2 square. *)
 val b2 : position
+
+(* Represents the b3 square. *)
 val b3 : position
+
+(* Represents the b4 square. *)
 val b4 : position
+
+(* Represents the b5 square. *)
 val b5 : position
+
+(* Represents the b6 square. *)
 val b6 : position
+
+(* Represents the b7 square. *)
 val b7 : position
+
+(* Represents the b8 square. *)
 val b8 : position
 
+(* Represents the c1 square. *)
 val c1 : position
+
+(* Represents the c2 square. *)
 val c2 : position
+
+(* Represents the c3 square. *)
 val c3 : position
+
+(* Represents the c4 square. *)
 val c4 : position
+
+(* Represents the c5 square. *)
 val c5 : position
+
+(* Represents the c6 square. *)
 val c6 : position
+
+(* Represents the c7 square. *)
 val c7 : position
+
+(* Represents the c8 square. *)
 val c8 : position
 
 val d1 : position
