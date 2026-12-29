@@ -10,13 +10,15 @@ type setup =
 }
 
 let show_setup (b: setup): string =
-  let res = "" in
+  let res = ref "" in
   for i = 1 to 8 do
     (for j = 1 to 8 do 
-      ()
+      match PosHashtbl.find_opt b.board (i, j) with
+        | None -> res := !res ^ " "
+        | Some piece -> res := !res ^ show_piece piece
     done);
   done;
-  res
+  !res
 
 let default_board_list = [
   (* WHite pieces *)

@@ -10,6 +10,8 @@ type piece = {
   kind : piece_kind;
 }
 
+val show_piece : piece -> string
+
 (* A Set of pieces. Follows the Set.Make(...) signature closely. *)
 module PieceSet : sig
   type t
