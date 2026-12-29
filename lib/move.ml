@@ -4,7 +4,7 @@ open Piece
 type move_status = Clear of position | Capture of position | OutOfBounds | Blocked
 
 type move = {
-  piece: Piece.piece;
+  piece: piece;
   from: position;
   dest: move_status;
 }

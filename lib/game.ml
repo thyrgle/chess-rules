@@ -1,28 +1,18 @@
 open Position
 open Move
 open Piece
+open Setup
 
-type board = piece PosHashtbl.t
-and game = {
-  board: board;
+type game = {
+  setup: setup;
   history: move list;
   turn: color;
-  piece_positions: position PieceHashtbl.t;
-  active_pieces: PieceSet.t;
-  removed_pieces: PieceSet.t;
 }
-
-let show_board (b: board) = ()
-
-let in_board (pos: position) =
-  let x = fst pos in
-  let y = snd pos in
-  (1 <= x) && (x <= 8) && (1 <= y) && (y <= 8)
 
 let safely (g: game) (pos: position): move_status =
   let open PosHashtbl in
   match in_board pos with
-  | true -> (match find_opt g.board pos with
+  | true -> (match find_opt g.setup.board pos with
     | None -> Clear pos
     | Some piece -> if g.turn = piece.color then Blocked else Capture pos)
   | false -> OutOfBounds
@@ -134,12 +124,14 @@ let piece_moves (g: game) (piece: piece) (at: position): move list =
 (* Gets a list of all available moves in the current state of a game. *)
 let moves (g: game): move list =
   let open List in
-  concat (map (fun p -> piece_moves g p (PieceHashtbl.find g.piece_positions p)) (PieceSet.to_list g.active_pieces))
+  let pos_map = g.setup.piece_positions in
+  let ap = g.setup.active_pieces in
+  concat (map (fun p -> piece_moves g p (PieceHashtbl.find pos_map p)) (PieceSet.to_list ap))
 
 (* Check if a move is valid. *)
 let is_valid_move (g: game) (mv: move): bool =
   let open PieceHashtbl in
-  let pos = find g.piece_positions mv.piece in
+  let pos = find g.setup.piece_positions mv.piece in
   if mv.piece.color = g.turn then
     match (piece_moves g mv.piece pos) with
       | [] -> false
@@ -152,23 +144,25 @@ let flip turn = match turn with
 
 let unsafe_move (g: game) (mv: move): game =
   let open PosHashtbl in
-  let b = copy g.board in
-  let pp = PieceHashtbl.copy g.piece_positions in
+  let b = copy g.setup.board in
+  let pp = PieceHashtbl.copy g.setup.piece_positions in
   match mv.dest with
     | Clear pos -> remove b pos;
         add b pos mv.piece;
-        {g with board=b; history=g.history @ [mv]; turn=flip g.turn}
+        {setup={g.setup with board=b}; history=g.history @ [mv]; turn=flip g.turn}
     | Capture pos ->
         let taken = find b pos in
         PieceHashtbl.remove pp taken;
         remove b pos;
         add b pos mv.piece;
         {
-         board=b; 
+         setup={
+           board=b;
+           removed_pieces=PieceSet.add taken g.setup.removed_pieces;
+           active_pieces=PieceSet.remove taken g.setup.active_pieces;
+           piece_positions=pp;
+         };
          history=g.history @ [mv];
-         piece_positions=pp;
-         removed_pieces=PieceSet.add taken g.removed_pieces;
-         active_pieces=PieceSet.remove taken g.active_pieces;
          turn=flip g.turn
         }
     | _ -> g
