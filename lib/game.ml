@@ -152,3 +152,10 @@ let unsafe_move (g: game) (mv: move): game =
 (* Returns a new board with the piece moved. *)
 let move (g: game) (mv: move): game option =
   if is_valid_move g mv then Some (unsafe_move g mv) else None
+
+let mk_game ?(turn=White) ?(history=[]) ?(setup=default_setup) (): game =
+  {
+    setup=setup;
+    history=history;
+    turn=turn;
+  }

@@ -13,6 +13,9 @@ type setup =
   removed_pieces: PieceSet.t;
 }
 
+(* Standard chess starting position. *)
+val default_setup : setup
+
 (* Get a string representation of *just* the board. See also [show_setup] *)
 val show_board : board -> string
 

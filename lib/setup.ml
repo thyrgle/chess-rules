@@ -39,8 +39,18 @@ let default_board_list = [
   (Black, King, e8); (Black, Bishop, f8); (Black, Knight, g8); (Black, Rook, h8);
   (Black, Pawn, a7); (Black, Pawn, b7); (Black, Pawn, c7); (Black, Pawn, d7);
   (Black, Pawn, e7); (Black, Pawn, f7); (Black, Pawn, g7); (Black, Pawn, h7);
-
 ]
+
+let to_setup (lst: (color * piece_kind * position) list): setup =
+  let open PosHashtbl in
+  let open PieceSet in
+  let board = create (8 * 8) in
+  let positions: position PieceHashtbl.t = PieceHashtbl.create (8 * 4) in
+  let active = empty in
+  let removed = empty in
+  { board=board; piece_positions=positions; active_pieces=active; removed_pieces=removed }
+
+let default_setup = to_setup default_board_list
 
 let in_board (pos: position) =
   let r = fst pos in
