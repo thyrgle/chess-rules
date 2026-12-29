@@ -2,6 +2,7 @@ open Position
 open Move
 open Piece
 open Setup
+open Util
 
 type game = {
   setup: setup;
@@ -21,20 +22,7 @@ let move_by (at: position) (by: position): position = (fst at + fst by, snd at +
 let diag_dirs = [(1, 1); (~-1, 1); (1, ~-1); (~-1, ~-1)]
 let card_dirs = [(1, 0); (0, 1); (~-1, 0); (0, ~-1)]
 let dirs = diag_dirs @ card_dirs
-
 let knight_dirs = [(2, 1); (1, 2); (~-2, 1); (1, ~-2); (~-1, 2); (2, ~-1); (~-1, ~-2); (~-2, ~-1)]
-
-let rec map_while (f: position -> move_status) (plist: position list): move_status list =
-  match plist with
-    | [] -> []
-    | p :: ps -> 
-      let res = f p in
-      match res with
-        | Blocked -> []
-        | OutOfBounds -> []
-        | Capture _ -> [res]
-        | Clear _ -> res :: map_while f ps
-
 
 let board_range = [1; 2; 3; 4; 5; 6; 7]
 
@@ -82,15 +70,6 @@ let cards (g: game) (at: position) =
 let en_passant (g: game) (at: position) = []
 let up_one (g: game) (at: position) = [safely g (move_by at (1, 0))]
 let up_two (g: game) (at: position) = [safely g (move_by at (2, 0))]
-
-let rec status_map (f: position -> move_status) (plist: position list) =
-  match plist with
-    | [] -> []
-    | p :: ps -> 
-      let res = f p in
-      match res with
-        | Blocked -> status_map f ps
-        | _ -> res :: status_map f ps 
 
 let rec movify (piece: piece) (at: position) (statuses: move_status list) =
   match statuses with
