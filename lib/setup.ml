@@ -48,6 +48,10 @@ let to_setup (lst: (color * piece_kind * position) list): setup =
   let positions: position PieceHashtbl.t = PieceHashtbl.create (8 * 4) in
   let active = empty in
   let removed = empty in
+  let add_pos ps (c, k, pos) = PieceHashtbl.add ps {color=c; kind=k} pos in
+  let pop_brd b (c, k, pos) = PosHashtbl.add b pos {color=c; kind=k} in
+  List.iter (pop_brd board) lst;
+  List.iter (add_pos positions) lst;
   { board=board; piece_positions=positions; active_pieces=active; removed_pieces=removed }
 
 let default_setup = to_setup default_board_list
