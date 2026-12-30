@@ -1,16 +1,44 @@
 open Position
-open Move
 open Piece
 open Setup
-open Util
 
-type status = Win | Loss | Draw | Playing
+type status = Playing | Check of color | Checkmate of color | Draw
+
+type move_status = Clear of position | Capture of position | OutOfBounds | Blocked
+
+type move = {
+  piece: piece;
+  from: position;
+  dest: move_status;
+}
+
 type game = {
   setup: setup;
   history: move list;
   turn: color;
   status: status;
 }
+
+let rec map_while (f: position -> move_status) (plist: position list): move_status list =
+  match plist with
+    | [] -> []
+    | p :: ps -> 
+      let res = f p in
+      match res with
+        | Blocked -> []
+        | OutOfBounds -> []
+        | Capture _ -> [res]
+        | Clear _ -> res :: map_while f ps
+
+let rec status_map (f: position -> move_status) (plist: position list) =
+  match plist with
+    | [] -> []
+    | p :: ps -> 
+      let res = f p in
+      match res with
+        | Blocked -> status_map f ps
+        | _ -> res :: status_map f ps 
+
 
 (* Check if a position can be occupied. *)
 let safely (g: game) (pos: position): move_status =
@@ -156,6 +184,14 @@ let unsafe_move (g: game) (mv: move): game =
 (* Returns a new board with the piece moved. *)
 let move (g: game) (mv: move): game option =
   if is_valid_move g mv then Some (unsafe_move g mv) else None
+
+module MoveSet = Set.Make(struct
+  type t = move
+  let compare m1 m2 =
+    match Stdlib.compare m1.piece m2.piece with
+      | 0 -> Stdlib.compare m1.dest m2.dest
+      | c -> c
+end)
 
 let mk_game ?(turn=White) ?(history=[]) ?(setup=default_setup) (): game =
   {

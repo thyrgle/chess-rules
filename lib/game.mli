@@ -1,9 +1,19 @@
 open Setup
-open Move
 open Piece
 open Position
 
-type status = Win | Loss | Draw | Playing
+(** Whether the game is over or not. Also, keeps track of check) *)
+type status = Playing | Check of color | Checkmate of color | Draw
+
+type move_status = Clear of position | Capture of position | OutOfBounds | Blocked
+
+(** Datastructure corresponding to a move: you move a piece from one spot to a destination. (Note: [dest] is a
+    [move_status] because you might capture a piece while moving. *)
+type move = {
+  piece : piece;
+  from: position;
+  dest : move_status;
+}
 
 type game = {
   setup: setup;
