@@ -2,7 +2,12 @@ open Position
 open Piece
 open Setup
 
-type status = Playing | Check of color | Checkmate of color | Draw
+type status = 
+  | Playing 
+  | Promoting of position
+  | Check of color 
+  | Checkmate of color 
+  | Draw 
 
 type move_status = Clear of position | Capture of position | OutOfBounds | Blocked
 

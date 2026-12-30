@@ -3,7 +3,12 @@ open Piece
 open Position
 
 (** Whether the game is over or not. Also, keeps track of check) *)
-type status = Playing | Check of color | Checkmate of color | Draw
+type status = 
+  | Playing 
+  | Promoting of position 
+  | Check of color 
+  | Checkmate of color 
+  | Draw
 
 type move_status = Clear of position | Capture of position | OutOfBounds | Blocked
 
