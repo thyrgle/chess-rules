@@ -139,6 +139,13 @@ let piece_moves (g: game) (piece: piece) (at: position): move list =
     | Queen -> queen_moves g piece at
     | King -> king_moves g piece at
 
+(* Determine if a piece at a position is attacking another piece at the [target_pos]. *)
+let attacking (g: game) (attack_pos: position) (target_pos: position): bool =
+  let open PosHashtbl in
+  let attacker = find g.setup.board attack_pos in
+  let attacker_moves = piece_moves g attacker attack_pos in
+  if List.mem {piece=attacker; from=attack_pos; dest=(Capture target_pos)} attacker_moves then true else false
+
 (* Gets a list of all available moves in the current state of a game. *)
 let moves (g: game): move list =
   let open List in
