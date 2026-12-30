@@ -107,23 +107,23 @@ let en_passant (g: game) (at: position) = []
 let up_one (g: game) (at: position) = [safely g (move_by at (1, 0))]
 let up_two (g: game) (at: position) = [safely g (move_by at (2, 0))]
 
-let rec movify (piece: piece) (at: position) (statuses: move_status list) =
+let rec lift (piece: piece) (at: position) (statuses: move_status list) =
   match statuses with
   | [] -> []
-  | p::ps -> {piece=piece; from=at; dest=p} :: movify piece at ps
+  | p::ps -> {piece=piece; from=at; dest=p} :: lift piece at ps
 
 let pawn_moves (g: game) (piece: piece) (at: position) =
-  movify piece at ((en_passant g at) @ (up_two g at) @ (up_one g at))
+  lift piece at ((en_passant g at) @ (up_two g at) @ (up_one g at))
 let king_moves (g: game) (piece: piece) (at: position) =
-  movify piece at (status_map (Fun.compose (safely g) (move_by at)) dirs)
+  lift piece at (status_map (Fun.compose (safely g) (move_by at)) dirs)
 let bishop_moves (g: game) (piece: piece) (at: position) =
-  movify piece at (diags g at)
+  lift piece at (diags g at)
 let knight_moves (g: game) (piece: piece) (at: position) =
-  movify piece at (status_map (Fun.compose (safely g) (move_by at)) knight_jumps)
+  lift piece at (status_map (Fun.compose (safely g) (move_by at)) knight_jumps)
 let rook_moves (g: game) (piece: piece) (at: position) =
-  movify piece at (cards g at)
+  lift piece at (cards g at)
 let queen_moves (g: game) (piece: piece) (at: position) =
-  movify piece at ((diags g at) @ (cards g at))
+  lift piece at ((diags g at) @ (cards g at))
 
 (* Gets possible valid moves for a particular piece. *)
 let piece_moves (g: game) (piece: piece) (at: position): move list =
