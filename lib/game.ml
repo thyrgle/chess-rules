@@ -7,7 +7,7 @@ type status =
   | Promoting of position
   | Check of color 
   | Checkmate of color 
-  | Draw 
+  | Draw
 
 type move_status = Clear of position | Capture of position | OutOfBounds | Blocked
 
@@ -42,7 +42,7 @@ let rec status_map (f: position -> move_status) (plist: position list) =
       let res = f p in
       match res with
         | Blocked -> status_map f ps
-        | _ -> res :: status_map f ps 
+        | _ -> res :: status_map f ps
 
 (* Check if a position can be occupied. *)
 let safely (g: game) (pos: position): move_status =
@@ -151,10 +151,6 @@ let is_valid_move (g: game) (mv: move): bool =
       | [] -> false
       | moves -> List.mem mv moves
   else false
-
-let flip turn = match turn with
-  | White -> Black
-  | Black -> White
 
 (* Internally used to move. Essentially allows something to be moved anywhere in the board regardless of
    occupation status. *)

@@ -1,6 +1,9 @@
 (* Color of the piece. *)
 type color = White | Black
 
+(* Switch from White -> Black and Black -> White. *)
+val flip : color -> color
+
 (* The kind of piece. Note: Somethimes a pawn is not considered a piece. We consider it a piece. *)
 type piece_kind = Pawn | Knight | Bishop | Rook | Queen | King
 

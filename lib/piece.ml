@@ -1,5 +1,9 @@
 type color = White | Black
 
+let flip (c: color) = match c with
+  | White -> Black
+  | Black -> White
+
 let enumerate_color (c: color) = match c with
   | White -> 0
   | Black -> 1
