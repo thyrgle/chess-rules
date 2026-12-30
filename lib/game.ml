@@ -53,7 +53,7 @@ let move_by (at: position) (by: position): position = (fst at + fst by, snd at +
 let diag_dirs = [(1, 1); (~-1, 1); (1, ~-1); (~-1, ~-1)]
 let card_dirs = [(1, 0); (0, 1); (~-1, 0); (0, ~-1)]
 let dirs = diag_dirs @ card_dirs
-let knight_dirs = [(2, 1); (1, 2); (~-2, 1); (1, ~-2); (~-1, 2); (2, ~-1); (~-1, ~-2); (~-2, ~-1)]
+let knight_jumps = [(2, 1); (1, 2); (~-2, 1); (1, ~-2); (~-1, 2); (2, ~-1); (~-1, ~-2); (~-2, ~-1)]
 
 let board_range = [1; 2; 3; 4; 5; 6; 7]
 
@@ -114,7 +114,7 @@ let king_moves (g: game) (piece: piece) (at: position) =
 let bishop_moves (g: game) (piece: piece) (at: position) =
   movify piece at (diags g at)
 let knight_moves (g: game) (piece: piece) (at: position) =
-  movify piece at []
+  movify piece at (status_map (Fun.compose (safely g) (move_by at)) knight_jumps)
 let rook_moves (g: game) (piece: piece) (at: position) =
   movify piece at (cards g at)
 let queen_moves (g: game) (piece: piece) (at: position) =
