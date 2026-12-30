@@ -39,7 +39,6 @@ let rec status_map (f: position -> move_status) (plist: position list) =
         | Blocked -> status_map f ps
         | _ -> res :: status_map f ps 
 
-
 (* Check if a position can be occupied. *)
 let safely (g: game) (pos: position): move_status =
   let open PosHashtbl in
