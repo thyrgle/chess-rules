@@ -4,10 +4,12 @@ open Piece
 open Setup
 open Util
 
+type status = Win | Loss | Draw | Playing
 type game = {
   setup: setup;
   history: move list;
   turn: color;
+  status: status;
 }
 
 (* Check if a position can be occupied. *)
@@ -99,7 +101,7 @@ let piece_moves (g: game) (piece: piece) (at: position): move list =
     | Bishop ->  bishop_moves g piece at
     | Rook -> rook_moves g piece at
     | Queen -> queen_moves g piece at
-    | King -> king_moves g piece at 
+    | King -> king_moves g piece at
 
 (* Gets a list of all available moves in the current state of a game. *)
 let moves (g: game): move list =
@@ -131,13 +133,15 @@ let unsafe_move (g: game) (mv: move): game =
   match mv.dest with
     | Clear pos -> remove b pos;
         add b pos mv.piece;
-        {setup={g.setup with board=b}; history=g.history @ [mv]; turn=flip g.turn}
+        (* TODO Compute status of game. *)
+        {g with setup={g.setup with board=b}; history=g.history @ [mv]; turn=flip g.turn}
     | Capture pos ->
         let taken = find b pos in
         PieceHashtbl.remove pp taken;
         remove b pos;
         add b pos mv.piece;
         {
+         g with
          setup={
            board=b;
            removed_pieces=PieceSet.add taken g.setup.removed_pieces;
@@ -158,4 +162,5 @@ let mk_game ?(turn=White) ?(history=[]) ?(setup=default_setup) (): game =
     setup=setup;
     history=history;
     turn=turn;
+    status=Playing;
   }

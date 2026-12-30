@@ -3,10 +3,13 @@ open Move
 open Piece
 open Position
 
+type status = Win | Loss | Draw | Playing
+
 type game = {
   setup: setup;
   history: move list;
   turn: color;
+  status: status;
 }
 
 (* Get what moves are available for that piece at that position. *)
