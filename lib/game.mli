@@ -10,15 +10,22 @@ type move_status = Clear of position | Capture of position | OutOfBounds | Block
 (** Datastructure corresponding to a move: you move a piece from one spot to a destination. (Note: [dest] is a
     [move_status] because you might capture a piece while moving. *)
 type move = {
+  (** The piece to move. *)
   piece : piece;
+  (** The position of that piece. *)
   from: position;
+  (** The position to move the piece to, also keep track if it captured anything. *)
   dest : move_status;
 }
 
 type game = {
+  (** Essentially the board with a couple additional features including keeping track of remoed pieces. *)
   setup: setup;
+  (** List of all the moves made in the game. *)
   history: move list;
+  (** Who can currently make a move. *)
   turn: color;
+  (** Whether the game is still playing or ended, also keeps track of whether a side is in check. *)
   status: status;
 }
 
