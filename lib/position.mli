@@ -76,13 +76,28 @@ val c7 : position
 (* Represents the c8 square. *)
 val c8 : position
 
+(* Represents the d1 square. *)
 val d1 : position
+
+(* Represents the d2 square. *)
 val d2 : position
+
+(* Represents the d3 square. *)
 val d3 : position
+
+(* Represents the d4 square. *)
 val d4 : position
+
+(* Represents the d5 square. *)
 val d5 : position
+
+(* Represents the d6 square. *)
 val d6 : position
+
+(* Represents the d7 square. *)
 val d7 : position
+
+(* Represents the d8 square. *)
 val d8 : position
 
 val e1 : position

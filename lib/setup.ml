@@ -31,6 +31,11 @@ let show_board (b: board): string =
   done;
   !res
 
+(* TODO: Implement remove and relocate. *)
+let remove_piece (s: setup) (piece: piece) = ()
+let relocate_piece (s: setup) (piece: piece) (pos: position) = ()
+  
+
 let show_setup (s: setup): string =
   let res = ref @@ show_board s.board in
   (* TODO Also have a line that shows removed pieces! *)

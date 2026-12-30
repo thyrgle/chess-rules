@@ -12,7 +12,7 @@ type status =
 type move_status = 
   | Clear of position
   | Capture of piece
-  | OutOfBounds 
+  | OutOfBounds
   | Blocked
 
 type move = {
