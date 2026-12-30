@@ -50,25 +50,21 @@ let default_board_list = [
   (Black, Pawn, e7); (Black, Pawn, f7); (Black, Pawn, g7); (Black, Pawn, h7);
 ]
 
-let triple_to_pair (lst: (color * piece_kind * position) list): (piece * position) list =
-  List.map (fun (c, k, p) -> ({color=c; kind=k}, p)) lst
-
-let map_proj (lst: ('a * 'b) list): 'a list =
-  List.map (fun (a, b) -> a) lst
+let triples_to_pieces (lst: (color * piece_kind * position) list): piece list =
+  List.map (fun (c, k, p) -> {color=c; kind=k; position=Some p}) lst
 
 let to_setup (lst: (color * piece_kind * position) list): setup =
   let open PosHashtbl in
   let open PieceSet in
-  let pairs = triple_to_pair lst in
-  let pieces = of_list @@ map_proj pairs in
+  let pieces = triples_to_pieces lst in
   let board = create (8 * 8) in
   let positions: position PieceHashtbl.t = PieceHashtbl.create (8 * 4) in
   let removed = empty in
-  let add_pos ps (piece, pos) = PieceHashtbl.add ps piece pos in
-  let pop_brd b (piece, pos) = PosHashtbl.add b pos piece in
-  List.iter (pop_brd board) pairs;
-  List.iter (add_pos positions) pairs;
-  { board=board; piece_positions=positions; active_pieces=pieces; removed_pieces=removed }
+  let add_pos ps piece = PieceHashtbl.add ps piece (Option.get piece.position) in
+  let pop_brd b piece = PosHashtbl.add b (Option.get piece.position) piece in
+  List.iter (pop_brd board) pieces;
+  List.iter (add_pos positions) pieces;
+  { board=board; piece_positions=positions; active_pieces=PieceSet.of_list pieces; removed_pieces=removed }
 
 let default_setup = to_setup default_board_list
 

@@ -10,15 +10,13 @@ type status =
   | Checkmate of color 
   | Draw
 
-type move_status = Clear of position | Capture of position | OutOfBounds | Blocked
+type move_status = Clear of position | Capture of piece | OutOfBounds | Blocked
 
 (** Datastructure corresponding to a move: you move a piece from one spot to a destination. (Note: [dest] is a
     [move_status] because you might capture a piece while moving. *)
 type move = {
   (** The piece to move. *)
   piece : piece;
-  (** The position of that piece. *)
-  from: position;
   (** The position to move the piece to, also keep track if it captured anything. *)
   dest : move_status;
 }
@@ -35,7 +33,7 @@ type game = {
 }
 
 (* Get what moves are available for that piece at that position. *)
-val piece_moves : game -> piece -> position -> move list
+val piece_moves : game -> piece -> move list
 
 (* Get all available moves for the current player. *)
 val moves : game -> move list

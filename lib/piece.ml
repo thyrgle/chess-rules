@@ -1,3 +1,5 @@
+open Position
+
 type color = White | Black
 
 let flip (c: color) = match c with
@@ -21,7 +23,10 @@ let enumerate_kind (k: piece_kind) = match k with
 type piece = {
   color: color;
   kind: piece_kind;
+  (* May be removed in which case the position is None. *)
+  position: position option;
 }
+
 let compare p1 p2 =
   match Stdlib.compare p1.color p2.color with
     | 0 -> Stdlib.compare p1.kind p2.kind

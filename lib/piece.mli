@@ -1,3 +1,5 @@
+open Position
+
 (* Color of the piece. *)
 type color = White | Black
 
@@ -11,6 +13,7 @@ type piece_kind = Pawn | Knight | Bishop | Rook | Queen | King
 type piece = {
   color : color;
   kind : piece_kind;
+  position : position option;
 }
 
 val show_piece : piece -> string
