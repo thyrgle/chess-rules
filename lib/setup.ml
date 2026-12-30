@@ -11,13 +11,22 @@ type setup =
   removed_pieces: PieceSet.t;
 }
 
+let end_color = "\033[0m"
+
+let color (row: int) (col: int): string =
+  match (row + col) mod 2 with
+  | 0 -> "\033[48;2;0;0;0m"
+  | _ -> "\033[48;2;255;255;255m"
+
 let show_board (b: board): string =
   let res = ref "" in
   for i = 1 to 8 do
-    (for j = 1 to 8 do 
+    (for j = 1 to 8 do
+      res := !res ^ color i j;
       match PosHashtbl.find_opt b (i, j) with
         | None -> res := !res ^ " "
-        | Some piece -> res := !res ^ show_piece piece
+        | Some piece -> res := !res ^ show_piece piece;
+      res := !res ^ end_color;
     done);
   done;
   !res
