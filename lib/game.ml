@@ -9,7 +9,11 @@ type status =
   | Checkmate of color 
   | Draw
 
-type move_status = Clear of position | Capture of position | OutOfBounds | Blocked
+type move_status = 
+  | Clear of position
+  | Capture of position
+  | OutOfBounds 
+  | Blocked
 
 type move = {
   piece: piece;
