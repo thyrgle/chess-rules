@@ -56,17 +56,11 @@ let triple_to_pair (lst: (color * piece_kind * position) list): (piece * positio
 let map_proj (lst: ('a * 'b) list): 'a list =
   List.map (fun (a, b) -> a) lst
 
-let rec piece_set_of_list (lst: piece list): PieceSet.t =
-  let open PieceSet in
-  match lst with
-    | [] -> empty
-    | (x::xs) -> add x (piece_set_of_list xs)
-
 let to_setup (lst: (color * piece_kind * position) list): setup =
   let open PosHashtbl in
   let open PieceSet in
   let pairs = triple_to_pair lst in
-  let pieces = piece_set_of_list @@ map_proj pairs in
+  let pieces = of_list @@ map_proj pairs in
   let board = create (8 * 8) in
   let positions: position PieceHashtbl.t = PieceHashtbl.create (8 * 4) in
   let removed = empty in
