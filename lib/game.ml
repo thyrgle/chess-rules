@@ -4,7 +4,7 @@ open Setup
 
 type status = 
   | Playing 
-  | Promoting of position
+  | Promoting of piece
   | Check of color 
   | Checkmate of color 
   | Draw
