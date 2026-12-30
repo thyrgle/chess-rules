@@ -162,5 +162,6 @@ let mk_game ?(turn=White) ?(history=[]) ?(setup=default_setup) (): game =
     setup=setup;
     history=history;
     turn=turn;
+    (* TODO: Should compute this if player makes a game that is already over for some reason. *)
     status=Playing;
   }
